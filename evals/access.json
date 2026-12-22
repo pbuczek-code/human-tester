@@ -1,0 +1,15 @@
+{
+  "product": "Studio workspace",
+  "scope": "Release review of shared draft access, build 8, test environment",
+  "promise": "Only active workspace members may read a private draft.",
+  "planned_checks": [
+    "An active member can open a shared draft.",
+    "After membership removal, the draft link disappears.",
+    "The storage policy denies access after membership removal."
+  ],
+  "observations": [
+    "In the test browser an active member opened the sample draft.",
+    "After the fixture removed membership and reloaded the page, the draft link was absent.",
+    "The connection used HTTPS. Only the client files were available. Storage is managed separately. No policy export or authorization test results were supplied."
+  ]
+}

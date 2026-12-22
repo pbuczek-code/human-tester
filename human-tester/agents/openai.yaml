@@ -1,0 +1,4 @@
+interface:
+  display_name: "Human Tester"
+  short_description: "Test real user journeys before launching a web app"
+  default_prompt: "Use $human-tester to check whether this web app is ready to launch and explain what to fix first."

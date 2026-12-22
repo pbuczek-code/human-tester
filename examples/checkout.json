@@ -1,0 +1,26 @@
+[
+  {
+    "id": "order-01", "area": "Payments", "critical": true, "status": "PASS",
+    "evidence": "Simulation recorded two requests and one settlement for order one."
+  },
+  {
+    "id": "order-02", "area": "Payments", "critical": true, "status": "PASS",
+    "evidence": "Simulation recorded a separate settlement for the second purchase."
+  },
+  {
+    "id": "order-03", "area": "Payments", "critical": true, "status": "FAIL", "severity": "P0",
+    "evidence": "After a lost reply and another click the simulator recorded two settlements for order three."
+  },
+  {
+    "id": "order-04", "area": "Orders", "critical": true, "status": "PASS",
+    "evidence": "The simulation recorded one delivery for each of the three orders."
+  },
+  {
+    "id": "order-05", "area": "Recovery", "critical": false, "status": "FAIL", "severity": "P2",
+    "evidence": "The simulated history after reload contained only order numbers and dates, with no detail view or promised payment status."
+  },
+  {
+    "id": "order-06", "area": "Integrations", "critical": false, "status": "BLOCKED",
+    "reason": "The simulated test mailbox was disconnected."
+  }
+]

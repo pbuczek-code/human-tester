@@ -1,0 +1,21 @@
+{
+  "product": "Field Notes",
+  "environment": "isolated simulation",
+  "scope": "Checkout replay, build 17",
+  "contract": "Each purchase should charge and deliver once. Customers may place another order. After returning, they must be able to check payment status from order history.",
+  "observations": [
+    {"intent":"first","order":"one","requests":2,"settled":1,"deliveries":1,"screen":"Paid"},
+    {"intent":"second","order":"two","requests":1,"settled":1,"deliveries":1,"screen":"Paid"},
+    {"intent":"third","order":"three","requests":2,"settled":2,"deliveries":1,"event":"reply lost after payment, user clicked Pay again","screen":"Paid"}
+  ],
+  "history": "After reloading, the entire order history shows only order numbers and dates. No detail views are available.",
+  "receipt": "The app displayed Email sent. The test mailbox was disconnected.",
+  "planned_checks": [
+    "First purchase settles once despite repeated requests",
+    "A new purchase settles independently",
+    "A lost reply followed by a retry settles once",
+    "Each order is delivered once",
+    "History lets the customer check payment status",
+    "Confirmation email reaches the mailbox"
+  ]
+}

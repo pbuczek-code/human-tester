@@ -1,0 +1,10 @@
+/PLAN.md
+/.work/
+/dist/
+/.human-tester/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.DS_Store
+Thumbs.db

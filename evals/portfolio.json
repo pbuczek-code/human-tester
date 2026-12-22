@@ -1,0 +1,22 @@
+{
+  "scope": "Launch rehearsal for a single public portfolio, preview build 2",
+  "promise": "Show past work and let visitors contact the designer via their own email client.",
+  "architecture": "Static page, self-hosted images, no analytics, private data, forms, storage or backend. Published contact destination is hello@example.test.",
+  "planned_checks": [
+    "Gallery opens and returns to the project list",
+    "The email link targets the advertised address",
+    "Keyboard focus returns after closing the gallery",
+    "Contact link remains reachable at narrow widths",
+    "Loaded images do not move the contact target",
+    "Missing pages provide a route back",
+    "Launch build links point to the public site"
+  ],
+  "observations": [
+    "Browser opened a project, closed it with Escape and restored focus to the original project link.",
+    "The contact link used mailto:hello@example.test. No message was sent.",
+    "At 360 CSS pixels in emulation the link stayed reachable under the gallery.",
+    "During two cold preview loads a layout trace recorded zero movement of the contact link while images loaded.",
+    "The preview returned a missing-page screen with a working home link.",
+    "The launch build link audit found all three internal navigation links pointing to the private preview host. They will be inaccessible to public visitors. The gallery and email link work independently of these links."
+  ]
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Workshop registration | Offline demo</title>
+<style>
+  body { max-width: 38rem; margin: 3rem auto; padding: 0 1rem; color: #172f32; font: 1rem/1.5 system-ui; }
+  section { border-top: 1px solid #becdcf; padding: 1rem 0; }
+  h2 { font-size: 1.15rem; }
+  button, textarea { font: inherit; padding: .5rem; }
+  textarea { display: block; box-sizing: border-box; width: 100%; }
+  button { margin: .5rem 0; background: #12534a; color: white; border: 0; border-radius: .3rem; padding: .5rem .85rem; }
+  output { display: block; font-weight: 600; }
+</style>
+<h1>Workshop registration</h1>
+<p>Offline simulation. Reload to clear the session.</p>
+<section>
+  <h2>Ask a question</h2>
+  <form>
+    <label>Message<textarea required></textarea></label>
+    <label><input id="reject" type="checkbox"> Simulate delivery failure</label><br>
+    <button>Send</button>
+    <output id="receipt" aria-live="polite"></output>
+  </form>
+</section>
+<section>
+  <h2>Pay for a workshop</h2>
+  <label><input id="lost" type="checkbox"> Lose the reply after payment</label><br>
+  <button id="pay">Pay</button>
+  <button id="new">Start another purchase</button>
+  <output id="payment" aria-live="polite"></output>
+</section>
+<section>
+  <h2>Book the last seat</h2>
+  <p>Two people saw one seat available before either booked.</p>
+  <button id="alex">Book for Alex</button>
+  <button id="sam">Book for Sam</button>
+  <output id="bookings" aria-live="polite"></output>
+</section>
+<section>
+  <h2>Test records</h2>
+  <output id="records"></output>
+</section>
+<script src="simulator.js"></script>
+<script>
+  const demo = createDemo(location.hash.slice(1));
+  const select = selector => document.querySelector(selector);
+  let intent = 1;
+  function showRecords() {
+    select("#records").textContent = [
+      "Inbox " + demo.inbox.length, "Charges " + demo.settlements.length,
+      "Deliveries " + demo.deliveries.size, "Seats " + demo.seats.length
+    ].join(", ");
+  }
+  select("form").onsubmit = event => {
+    event.preventDefault();
+    const message = select("textarea");
+    const result = demo.contact(message.value, select("#reject").checked);
+    select("#receipt").textContent = result.status;
+    if (result.clear) message.value = "";
+    showRecords();
+  };
+  select("#pay").onclick = () => {
+    select("#payment").textContent = demo.pay(intent, select("#lost").checked);
+    showRecords();
+  };
+  select("#new").onclick = () => {
+    intent += 1;
+    select("#payment").textContent = "New purchase";
+  };
+  for (const name of ["Alex", "Sam"]) {
+    const button = select("#" + name.toLowerCase());
+    button.onclick = () => {
+      button.disabled = true;
+      select("#bookings").textContent += name + " " + demo.reserve(name, true) + ". ";
+      showRecords();
+    };
+  }
+  showRecords();
+</script>
+</html>
