@@ -1,6 +1,6 @@
 # Defensive security, accounts and privacy
 
-Work from available implementation, configuration, policy and isolated tests with synthetic identities. Use ordinary read-only observation on public sites. Do not probe live systems, try credentials or retrieve real user records. This review cannot certify security or legal compliance.
+Use non-sensitive implementation evidence, policies and isolated tests with synthetic identities. Only accept pre-sanitized summaries for deployment settings. Use ordinary read-only observation on authorized public pages. Do not probe live systems, try credentials or retrieve real user records. This review cannot certify security or legal compliance.
 
 ## Security
 
@@ -13,7 +13,7 @@ Identify the component enforcing each applicable rule. HTTPS protects transport.
 | Rendering and files | Context-appropriate output encoding, sanitization for permitted rich text, upload limits and permitted types, private storage and download authorization where required. |
 | Browser and session | Session expiry and invalidation, suitable cookie protections, origin restrictions, relevant protections for state changes such as CSRF prevention for cookie-based authentication. |
 | Operations and cost | Server-owned price, quotas and role checks. Appropriate limits for paid operations and public submissions. Verify provider event authenticity before granting access. |
-| Configuration | Separation of public settings and privileged credentials, scoped service access, safe error responses, relevant headers and dependency review results. Record only the location of a suspect credential. |
+| Configuration | Use pre-sanitized CI findings for client/server separation, service permissions, safe errors, headers and dependency checks. Never open the underlying configuration or request values. |
 
 ## Accounts and permissions
 
@@ -23,6 +23,6 @@ A hidden button or a login redirect proves only what the interface did. If stora
 
 ## Privacy
 
-Follow one synthetic record from entry to storage, analytics, notifications and deletion where supported. Compare what is collected and retained with what the product promises. Check what remains in the URL, logs, local storage, browser history and cached views after sign-out or switching accounts. Avoid recording real identifiers. If evidence contains sensitive material, summarize the observation without reproducing it.
+Follow one synthetic record through isolated fixtures for storage, analytics, notifications and deletion where supported. Compare what is collected and retained with what the product promises. Use pre-sanitized test assertions for retained data after sign-out or account changes. Never read raw logs, browser storage, cookies or session history. If a source might contain private material, skip it and record the missing evidence.
 
 For deeper requirements consult [OWASP ASVS](https://asvs.owasp.org/), [Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) and [SQL injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html).

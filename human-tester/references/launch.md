@@ -16,6 +16,6 @@ For release reviews select applicable checks.
 
 - Follow the main links, a shared deep link, reload and a missing page. Check recovery to the main task. Verify public contact destinations without sending anything.
 - Review public titles, previews, indexing intent and environment URLs against launch plans. Keep private data behind access controls regardless of indexing settings.
-- Inspect release configuration for debug output, test destinations, missing settings and mismatched integration modes without displaying values. A local configuration cannot prove deployed settings.
+- Use a pre-sanitized deployment checklist with pass/fail flags for debug mode, expected destinations, required settings and integration modes. Never open raw deployment settings. Without a safe checklist, leave these checks unresolved.
 - For important writes, find evidence of error detection, an owner for recovery, compatible migrations, rollback steps and a successful restore rehearsal where relevant. Never execute a production restore or deployment as a review step.
 - If evidence lives with a hosting provider, name the specific missing observation and its impact. Do not infer a production failure from missing local files.

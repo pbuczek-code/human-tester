@@ -1,6 +1,6 @@
 # Trust and operations
 
-Use project policies, approved configuration, existing controls and isolated fixtures. Do not probe a live target. Mark unavailable evidence explicitly. A simulated result applies only to the fixture and the behavior it represents.
+Use project policies, pre-sanitized control results and isolated fixtures. Do not probe a live target. Mark unavailable evidence explicitly. A simulated result applies only to the fixture and the behavior it represents.
 
 ## Identity and sessions
 
@@ -36,7 +36,7 @@ Use project policies, approved configuration, existing controls and isolated fix
 | SEC-01 | Review how a customer search term and sort choice reach the database. | Identify bound values and constrained sort choices in the data layer. A successful name search alone cannot demonstrate safe SQL construction. |
 | SEC-02 | Review the return destination used after a sign-in or checkout handoff. | Find the approved destination policy and project tests for a valid return and a safe fallback. Verify that the promised deep link still works. |
 | SEC-03 | Compare the product's plain-text comments with the formatting promised for rich descriptions. | Review the rendering code and existing tests for context-appropriate escaping or sanitization. Preserve intended formatting without treating plain text as markup. |
-| SEC-04 | Check the release build's configuration map for browser-visible settings. | Compare public configuration with the server-only inventory. Distinguish a publishable identifier from a privileged secret. Report only the location and required containment. |
+| SEC-04 | Use a pre-sanitized build test result that checks the public settings boundary. | A pass confirms the test found no server-only settings in the client. A failure needs containment and a clean rebuild. Without a safe test result, record a gap. Never open the underlying settings. |
 
 ## Performance and perceived responsiveness
 
