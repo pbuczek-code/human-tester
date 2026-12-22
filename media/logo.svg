@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="Human Tester">
+  <rect width="100" height="100" rx="20" fill="#171a1d"/>
+  <g fill="none" stroke="#ff633b" stroke-width="8" stroke-linecap="round">
+    <path d="M37 9v11M9 37h11M16 16l8 8M58 16l-8 8M16 58l8-8"/>
+  </g>
+  <path fill="#fffaf0" d="M32 36a3 3 0 0 1 4-4l53 21a3 3 0 0 1-.2 5.7l-21 6.5-9 24a3 3 0 0 1-5.7 0Z"/>
+</svg>

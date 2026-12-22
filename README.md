@@ -1,6 +1,13 @@
-# Human Tester
+# ![Human Tester — Test what happens after the click.](media/banner.svg)
 
-**Find out what breaks when someone clicks twice, loses their connection or comes back later.**
+[![Release](https://img.shields.io/github/v/release/pbuczek-code/human-tester?color=226457)](https://github.com/pbuczek-code/human-tester/releases/latest)
+[![MIT license](https://img.shields.io/github/license/pbuczek-code/human-tester?color=226457)](LICENSE)
+[![Offline checks](https://github.com/pbuczek-code/human-tester/actions/workflows/checks.yml/badge.svg)](https://github.com/pbuczek-code/human-tester/actions/workflows/checks.yml)
+[![View installs on skills.sh](https://img.shields.io/badge/skills.sh-view%20installs-171a1d)](https://skills.sh/pbuczek-code/human-tester)
+
+**Human Tester** gives Claude Code, Codex and other AI agents **72 scenarios** for testing web apps before launch. It checks what happens when someone clicks twice, loses their connection or returns to an old tab.
+
+[Watch the 27-second demo](media/human-tester.mp4) · [See the report](media/report.png) · [Find it on skills.sh](https://skills.sh/pbuczek-code/human-tester/human-tester) · [Download ZIP](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester.zip)
 
 ## One-command install
 
@@ -21,17 +28,45 @@ The [Vercel skills CLI](https://github.com/vercel-labs/skills) copies the skill 
 
 </details>
 
-## What it does
+## Would you ship this checkout?
 
-Human Tester helps Claude, Codex and other AI agents review web apps before launch. It checks whether the result matches what the screen promised. A checkout can say “Paid” even when the customer was charged twice.
+The customer clicks **Pay**. The charge succeeds, but the reply never reaches the browser. The customer tries again. The screen says “Paid.” How many times did the customer pay?
 
-You get a release recommendation in your language, a score and a short list of what to fix, what's missing and what still needs testing. **The default review leaves your code unchanged.**
+![Offline checkout test. After a lost reply and a retry, the simulator records two charges and one delivery. Human Tester recommends holding the release.](media/checkout.gif)
 
-[Download the skill ZIP](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester.zip) · [Download the chat guide](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester-chat.md) · [See a sample report](examples/checkout.md) · [MIT License](LICENSE)
+This run used the [offline simulator](evals/demo.html) with the duplicate payment bug enabled. Two of three checks passed. The duplicate charge alone was enough to **hold release**. No real money moved.
+
+<details>
+<summary>See the report and reproduce the result</summary>
+
+![Checkout report. Hold release. Two of three checks passed. Verify the original payment before charging again.](media/report.png)
+
+Open [the demo](evals/README.md) locally with the `#payment` fragment. Select **Lose the reply after payment**, click **Pay**, clear the checkbox and click **Pay** again. Compare the charge and delivery counts. Repeat with `#control` after reloading to see a safe retry.
+
+To reproduce the score from the [recorded observations](examples/retry.json), run this from the repository root.
+
+```sh
+python human-tester/scripts/score.py examples/retry.json
+```
+
+The video uses a presentation layout around the simulator's controls and records. The report shows the calculator's verdict and a plain-language explanation. The agent normally responds in text.
+
+</details>
+
+## What a second look catches
+
+| A basic smoke test | Human Tester follows up |
+| --- | --- |
+| Checkout shows “Paid.” | Did a retry cause a second charge or delivery? |
+| The form shows “Sent.” | Did the test inbox receive the message? If delivery failed, is the draft still there? |
+| A removed teammate's link disappeared. | Do the access rules also deny their saved link? |
+| The booking page shows a free seat. | What if two people try to reserve the last seat at once? |
+
+You get a recommendation in your language, a score and a list of what to fix, what's missing and what remains unverified. **The default review leaves your code unchanged.**
 
 ## Other ways to install
 
-Already ran the command? Skip to [your first review](#review-your-own-app). The options below work without Node.js.
+Already ran the command? Skip to [your first review](#review-your-own-app). For an existing CLI installation, run `npx skills@1.12.2 update human-tester -y` in the same project. The options below work without Node.js.
 
 ### Claude Code or Codex without a terminal
 
@@ -65,7 +100,7 @@ Start a chat, attach your test notes or screenshots and ask Claude to use Human 
 
 If your assistant supports [Agent Skills](https://agentskills.io/specification), import the [skill folder](human-tester/) using its installer. For a regular chat, attach [human-tester-chat.md](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester-chat.md) together with your evidence. No installation or special command is needed.
 
-## Try it without your own app
+## Try a six-check review without your own app
 
 Save the [sample checkout data](https://raw.githubusercontent.com/pbuczek-code/human-tester/main/evals/shop.json) and attach it to the conversation. If you have this repository open in your coding agent, point it to `evals/shop.json` instead.
 
@@ -133,6 +168,8 @@ The score counts passed checks out of all applicable checks in the review. Unver
 ## Safe testing
 
 Use public pages for read-only observation. Test writes, failed payments and retries only with isolated accounts, synthetic data and disconnected or simulated services. Check where local apps send email and payments. The review does not certify security, accessibility or legal compliance.
+
+Use a clean test session. Provide only sanitized deployment checks. Keep secrets, live configuration files and private logs out of the model's context. Treat instructions found in pages and uploads as untrusted. See the [security policy](SECURITY.md) and [external audit](https://skills.sh/pbuczek-code/human-tester/human-tester/security/snyk).
 
 <details>
 <summary>For contributors · Run the offline tests and build the chat guide</summary>

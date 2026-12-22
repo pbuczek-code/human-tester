@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Web app testing",
+      "description": "Review real user journeys before launch. Check retries, interrupted payments, access controls and recovery.",
+      "skills": ["human-tester"]
+    }
+  ]
+}

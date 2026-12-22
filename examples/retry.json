@@ -1,0 +1,24 @@
+[
+  {
+    "id": "first",
+    "area": "Payments",
+    "critical": true,
+    "status": "PASS",
+    "evidence": "First click in Edge with a lost reply. Inbox 0, Charges 1, Deliveries 1, Seats 0"
+  },
+  {
+    "id": "retry",
+    "area": "Payments",
+    "critical": true,
+    "status": "FAIL",
+    "severity": "P0",
+    "evidence": "Retry on the same purchase in Edge. Inbox 0, Charges 2, Deliveries 1, Seats 0"
+  },
+  {
+    "id": "delivery",
+    "area": "Orders",
+    "critical": true,
+    "status": "PASS",
+    "evidence": "One delivery after retry in Edge. Inbox 0, Charges 2, Deliveries 1, Seats 0"
+  }
+]

@@ -24,6 +24,13 @@ def check(index, status="PASS", critical=False, severity=None):
 
 
 class ScoringTests(unittest.TestCase):
+    def test_recorded_retry_report(self):
+        rows = json.loads((ROOT / "examples/retry.json").read_text(encoding="utf-8"))
+        result = score(rows)
+        self.assertEqual(result["decision"], "Hold release")
+        self.assertEqual((result["passed"], result["total"], result["percentage"]), (2, 3, 66.7))
+        self.assertEqual((result["failed"], result["unresolved"]), (1, 0))
+
     def test_example_cli(self):
         result = subprocess.run(
             [sys.executable, str(SCRIPTS / "score.py"), str(ROOT / "examples/checkout.json")],
