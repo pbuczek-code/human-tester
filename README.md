@@ -1,110 +1,133 @@
 # Human Tester
 
-[Download the skill](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester.zip) · [Download the chat guide](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester-chat.md) · [MIT License](LICENSE) · [Security policy](SECURITY.md)
+**Find out what breaks when someone clicks twice, loses their connection or comes back later.**
 
-A web app review skill for Claude, Codex and other AI agents. It also works as a single reference document in a chat that accepts Markdown.
+Human Tester helps Claude, Codex and other AI agents review web apps before launch. It checks whether the result matches what the screen promised. A checkout can say “Paid” even when the customer was charged twice.
 
-A customer pays, loses the connection and taps **Pay** again. The screen says "Paid." Did the customer pay once or twice? Human Tester follows the action from the screen to the order record and the payment provider, wherever test evidence is available.
+You get a release recommendation in your language, a score and a short list of what to fix, what's missing and what still needs testing. **The default review leaves your code unchanged.**
 
-The reviewer is demanding about details and patient with people. Each finding points to a specific step, explains the consequence and shows how to verify the correction. Owners receive a short release recommendation, a score and next steps in their language.
+[Download the skill ZIP](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester.zip) · [Download the chat guide](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester-chat.md) · [See a sample report](examples/checkout.md) · [MIT License](LICENSE)
 
-## Install
+## Quick start
 
-Extract the skill ZIP or copy the inner [human-tester](human-tester/) folder from this repository. Keep the included license with the skill. Choose the installation method for your host.
+Choose your tool below. You only need one download. You can get started without installing Python or Node.js.
 
-| Host | Personal directory | Project directory | Invoke |
-| --- | --- | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/human-tester/` | `<project>/.claude/skills/human-tester/` | `/human-tester` |
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/human-tester/` | `<project>/.agents/skills/human-tester/` | `$human-tester` |
+### Claude Code or Codex
 
-Copy the folder to one location per host. On Windows, `~` refers to your user profile. Verify the path ends in `human-tester/SKILL.md`. Review local changes before replacing an older copy.
+1. Download [human-tester.zip](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester.zip) and extract it.
+2. Copy the **whole `human-tester` folder** into the directory for your tool. Create the directory if needed.
+3. Open your web project in a new session and send the prompt in the last column.
 
-- **Claude with custom skills** — upload the skill ZIP using [Claude's custom skill instructions](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills). Its only top-level folder should be `human-tester/`. If starting from this repository, compress the inner folder with its contents.
-- **Other [Agent Skills](https://agentskills.io/specification) hosts** — use the host's discovery directory or import feature. Ask the agent to use Human Tester by name. The optional `agents/openai.yaml` describes Codex UI metadata only.
-- **Plain chat** — attach the [chat guide](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester-chat.md) with sanitized observations, screenshots or code. To build it locally, run `python export_chat.py` from the repository root. Ask the model to follow Human Tester for the specific task. No slash command is required. With no product evidence, expect a test plan. A model without tools cannot run a browser or modify the app.
+| Tool | Copy the folder into | First prompt |
+| --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `/human-tester Is this app ready to launch?` |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/` | `$human-tester Is this app ready to launch?` |
 
-The skill uses the agent's available browser, source code and project tests. The optional score calculator requires Python 3.9+ with only the standard library. The evaluation fixtures and development tools stay outside the installed skill.
+<details>
+<summary>Windows paths, project-only installation and troubleshooting</summary>
 
-## Try it
+On Windows, paste `%USERPROFILE%\.claude\skills` or `%USERPROFILE%\.agents\skills` into File Explorer. On macOS and Linux, `~` means your home folder.
+
+For one project only, use `.claude/skills/` or `.agents/skills/` inside the project root instead of your home folder. Install once per tool.
+
+If the skill is missing, check that the path ends in `skills/human-tester/SKILL.md`. Some archive tools create an extra folder. Keep `references/`, `assets/`, `scripts/`, `agents/` and `LICENSE` beside `SKILL.md`.
+
+</details>
+
+### Claude in the browser
+
+Keep [human-tester.zip](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester.zip) **zipped**. Open [Plugins](https://claude.ai/plugins), select **Add → Upload plugin** and upload the file. If your sidebar shows **Customize**, use **Customize → Skills → + → Create skill → Upload a skill**. [Claude setup help](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+Start a chat, attach your test notes or screenshots and ask Claude to use Human Tester.
+
+### Other AI assistants
+
+If your assistant supports [Agent Skills](https://agentskills.io/specification), import the [skill folder](human-tester/) using its installer. For a regular chat, attach [human-tester-chat.md](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester-chat.md) together with your evidence. No installation or special command is needed.
+
+## Try it without your own app
+
+Save the [sample checkout data](https://raw.githubusercontent.com/pbuczek-code/human-tester/main/evals/shop.json) and attach it to the conversation. If you have this repository open in your coding agent, point it to `evals/shop.json` instead.
 
 ```text
-/human-tester Is this site ready to launch?
+Use Human Tester to review the six planned checks in shop.json.
+Should I launch this checkout? Give me the short owner report.
 ```
 
-```text
-$human-tester Check only booking. What happens when two people choose the last seat?
-```
+The sample contains two similar retries. One created two requests but only one charge. The other took money twice. A good review tells them apart.
 
-```text
-/human-tester Fix the confirmed contact form issue and retest it.
-```
-
-```text
-Use Human Tester to review these screenshots. Tell me what you can verify and what I still need to test.
-```
-
-```text
-$human-tester Retest order-03 using the previous ledger and the new sandbox build.
-```
-
-The default audit leaves product files unchanged. Ask for a fix or a feature explicitly. For a retest, include the previous finding and supporting evidence if they are outside the current conversation.
-
-## Example report
-
-From a [fictional checkout replay](evals/shop.json).
-
-> **Hold release.** After a connection failure, a customer clicked Pay again and was charged twice for one order.
+> **Hold release.** After a connection failure, a customer clicked “Pay” again and was charged twice for one order.
 >
 > **3 of 6 checks passed (50%).** Two failed. One could not be verified.
 >
-> **What to fix**
+> **What to fix** — Check the original payment before charging again. Repeat the interrupted purchase and confirm one charge and one delivery.
 >
-> On Checkout, check the original payment result when someone clicks “Pay” again. Repeat the interrupted purchase and confirm one charge and one delivery.
+> **What's missing** — Show the payment status in order history so customers can check it after returning.
 >
-> **What's missing**
->
-> Show the payment status in order history so customers can check it after returning.
->
-> **What remains unverified**
->
-> Reconnect the test mailbox and confirm the receipt arrives.
+> **What remains unverified** — The test mailbox was disconnected. Reconnect it and confirm the receipt arrives.
 
-[Full sample report](examples/checkout.md) · [Evidence ledger](examples/checkout.json)
+[Full sample report](examples/checkout.md) · [Evidence for each check](examples/checkout.json)
 
-## 72 scenarios across 18 categories
+## Review your own app
 
-| Library | Categories | Cases |
-| --- | --- | ---: |
-| [Interactions](human-tester/references/interactions.md) | Forms, navigation, accessibility, mobile, localization, search | 24 |
-| [Transactions](human-tester/references/transactions.md) | Payments, billing, reservations, drafts, integrations, network | 24 |
-| [Trust and operations](human-tester/references/trust.md) | Identity, permissions, privacy, safeguards, performance, launch | 24 |
+Tell the agent what people are trying to do, where it can test and which actions are safe. Here are three prompts you can adapt.
 
-Each case pairs a realistic action with a way to check the result. See [feedback examples](human-tester/references/feedback.md) for the difference between a confirmed defect, a missing capability and an unknown outcome.
+**Review a specific flow**
 
-The [skill](human-tester/SKILL.md) selects checks based on the product. A portfolio, a booking service and a subscription app have different promises to keep.
+```text
+Use Human Tester on the booking page in my local test app.
+Two people see the last seat. Check whether both can book it.
+Use the test accounts and tell me what each person sees.
+```
 
-- **People and tasks** — repeated clicks, stale tabs, interrupted sessions, forms, keyboard use and mobile layouts.
-- **Reliable outcomes** — saved data, service failures, mail delivery, payments, reservations and intentional repeat purchases.
-- **Protection and release** — defensive review of access rules, privacy, configuration, performance and recovery.
-- **Product gaps** — missing steps people need to complete a promised task, with optional ideas left out of the default report.
+**Review a live site without changing anything**
 
-The score is the number of passed checks divided by all applicable planned checks. Unverified checks stay in the total. An unresolved critical check prevents clearance. Even 99 out of 100 cannot overrule a confirmed duplicate charge. See [decision rules](human-tester/references/scoring.md).
+```text
+Use Human Tester to review the public pages at [your URL].
+Follow the path from the home page to the contact form.
+Do not submit anything. Tell me what you could and could not verify.
+```
 
-## Boundaries
+**Fix and retest a confirmed problem**
 
-A URL alone supports a limited review. Code alone cannot demonstrate what happened in a deployed service. A simulation proves only the simulated behavior. The skill identifies missing evidence and limits its verdict to the reviewed scope.
+```text
+Fix the confirmed issue where a failed submission clears the draft.
+Use Human Tester to repeat the failure, then retry successfully.
+Verify that the test inbox receives exactly one copy.
+```
 
-Use isolated accounts and synthetic data for state changes. Keep real payments, customer records and outbound messages disconnected. Public pages are for ordinary read-only observation. This review does not certify security, accessibility or regulatory compliance.
+The agent can only use the tools and evidence you give it. With screenshots it can review visible behavior. With code it can inspect implementation. With a browser and an isolated test environment it can exercise the flow and compare records. Without evidence you get a test plan.
 
-## Verify the package
+## What gets tested
 
-From the repository root, run the [offline evaluations](evals/README.md) with Python 3.9+ and Node.js 20+.
+Human Tester selects relevant cases from **72 scenarios across 18 categories** and adds checks specific to your product.
+
+| Scenario library | Example question |
+| --- | --- |
+| [Interactions](human-tester/references/interactions.md) | Can someone reach “Continue” while the phone keyboard is open? |
+| [Transactions](human-tester/references/transactions.md) | If rescheduling fails, does the customer keep the original appointment? |
+| [Trust and operations](human-tester/references/trust.md) | After a teammate is removed, can they still open a private draft from a saved link? |
+
+The score counts passed checks out of all applicable checks in the review. Unverified checks stay in the total. **A serious failure can block release even at 99%.** Missing evidence for a critical check also prevents clearance. [How decisions are made](human-tester/references/scoring.md)
+
+## Safe testing
+
+Use public pages for read-only observation. Test writes, failed payments and retries only with isolated accounts, synthetic data and disconnected or simulated services. Check where local apps send email and payments. The review does not certify security, accessibility or legal compliance.
+
+<details>
+<summary>For contributors · Run the offline tests and build the chat guide</summary>
+
+From the repository root, use Python 3.9+ and Node.js 20+. The score calculator itself needs only the Python standard library.
 
 ```sh
 python -m unittest discover -s evals
 node --test evals/simulator.test.cjs
 python human-tester/scripts/score.py examples/checkout.json
+python export_chat.py
 ```
+
+The guide is written to `dist/human-tester-chat.md`. See the [evaluation guide](evals/README.md) for the offline browser demo and review exercises.
+
+</details>
 
 ## License and responsible use
 
