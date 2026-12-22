@@ -2,17 +2,38 @@
 
 **Find out what breaks when someone clicks twice, loses their connection or comes back later.**
 
+## One-command install
+
+Run this in your project folder to install Human Tester for **Claude Code and Codex**. Requires [Node.js](https://nodejs.org/) 22.20.0 or newer, npm and Git.
+
+```sh
+npx --yes skills@1.12.2 add pbuczek-code/human-tester --skill human-tester -a claude-code codex --copy -y
+```
+
+Open a new session in that project and try **Claude Code** `/human-tester Is this app ready to launch?` or **Codex** `$human-tester Is this app ready to launch?`
+
+<details>
+<summary>Install for one tool or check what the command changes</summary>
+
+For just one tool, replace `-a claude-code codex` with `-a claude-code` or `-a codex`.
+
+The [Vercel skills CLI](https://github.com/vercel-labs/skills) copies the skill into `.claude/skills/human-tester/` and `.agents/skills/human-tester/` and updates `skills-lock.json`. The command skips confirmation prompts. Back up any local edits to existing copies first. The CLI sends [anonymous usage telemetry](https://www.skills.sh/docs/cli) by default. Set `DISABLE_TELEMETRY=1` to opt out.
+
+</details>
+
+## What it does
+
 Human Tester helps Claude, Codex and other AI agents review web apps before launch. It checks whether the result matches what the screen promised. A checkout can say “Paid” even when the customer was charged twice.
 
 You get a release recommendation in your language, a score and a short list of what to fix, what's missing and what still needs testing. **The default review leaves your code unchanged.**
 
 [Download the skill ZIP](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester.zip) · [Download the chat guide](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester-chat.md) · [See a sample report](examples/checkout.md) · [MIT License](LICENSE)
 
-## Quick start
+## Other ways to install
 
-Choose your tool below. You only need one download. You can get started without installing Python or Node.js.
+Already ran the command? Skip to [your first review](#review-your-own-app). The options below work without Node.js.
 
-### Claude Code or Codex
+### Claude Code or Codex without a terminal
 
 1. Download [human-tester.zip](https://github.com/pbuczek-code/human-tester/releases/latest/download/human-tester.zip) and extract it.
 2. Copy the **whole `human-tester` folder** into the directory for your tool. Create the directory if needed.
